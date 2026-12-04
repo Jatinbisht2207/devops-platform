@@ -37,7 +37,7 @@ jobs:
         with: {terraform_version: 1.9.8}
       - uses: aws-actions/configure-aws-credentials@v4
         with: {role-to-assume: '${{ secrets.AWS_TERRAFORM_ROLE_ARN }}', aws-region: '${{ vars.AWS_REGION }}'}
-      - uses: actions/download-artifact@v4
+      - uses: actions/download-artifact@v8
         with: {name: tfplan, path: terraform}
       - run: terraform -chdir=terraform init -input=false
       - run: terraform -chdir=terraform apply -input=false tfplan
